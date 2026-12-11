@@ -266,7 +266,7 @@
         render(filtered);
       }
 
-      fetch("products.json")
+      fetch("products.json?_v=" + Date.now(), { cache: "no-store" })
         .then((r) => r.json())
         .then((data) => {
           if (data.siteTitle) document.getElementById("site-title").textContent = data.siteTitle;

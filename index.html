@@ -81,28 +81,19 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 14px;
+        overflow: hidden;
         transition: border-color 0.2s;
       }
       .card.highlighted {
         background: var(--card-highlight);
         border: 2px solid var(--accent);
       }
-      .card-row {
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        margin-bottom: 12px;
-      }
       .thumb-wrap {
         position: relative;
-        flex-shrink: 0;
-        width: 104px;
-        height: 104px;
-        border-radius: 12px;
-        overflow: hidden;
+        width: 100%;
+        aspect-ratio: 4 / 3;
         background: #0b0d12;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        overflow: hidden;
       }
       .thumb-wrap img {
         width: 100%;
@@ -110,9 +101,20 @@
         object-fit: cover;
         display: block;
       }
-      .card-info {
-        flex: 1;
-        min-width: 0;
+      .thumb-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(15, 17, 23, 0.85);
+        border: 1px solid rgba(255, 225, 77, 0.55);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 13px;
+        padding: 4px 11px;
+        border-radius: 999px;
+      }
+      .card-body {
+        padding: 14px 16px 16px;
       }
       .card-top {
         display: flex;
@@ -121,34 +123,26 @@
         gap: 6px;
         margin-bottom: 6px;
       }
-      .code-pill {
-        display: inline-block;
-        background: rgba(255, 225, 77, 0.16);
-        color: var(--accent);
-        font-weight: 800;
-        font-size: 12px;
-        padding: 2px 9px;
-        border-radius: 999px;
-      }
       .category {
-        font-size: 11px;
+        font-size: 12px;
         color: var(--muted);
       }
       .title {
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 17px;
+        font-weight: 800;
         line-height: 1.35;
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
       .sub {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--muted);
-        line-height: 1.4;
-        margin-bottom: 4px;
+        line-height: 1.45;
+        margin-bottom: 8px;
       }
       .price-note {
-        font-size: 11px;
+        font-size: 12px;
         color: #c4cbd8;
+        margin-bottom: 12px;
       }
       .btn {
         display: block;
@@ -225,25 +219,22 @@
               ? "품절 · 동급 대체 상품 보기"
               : "쿠팡에서 최저가·재고 확인하기 →";
             const imgHtml = p.image
-              ? `<div class="thumb-wrap"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>`
+              ? `<div class="thumb-wrap"><img src="${p.image}" alt="${p.title}" /><span class="thumb-badge">#${p.code} · ${p.badge || "추천"}</span></div>`
               : "";
             return `
               <article class="card ${isMatch ? "highlighted" : ""}" id="item-${p.code}">
-                <div class="card-row">
-                  ${imgHtml}
-                  <div class="card-info">
-                    <div class="card-top">
-                      <span class="code-pill">#${p.code} · ${p.badge || "추천"}</span>
-                      <span class="category">${p.category}</span>
-                    </div>
-                    <div class="title">${p.title}</div>
-                    <div class="sub">${p.subtitle}</div>
-                    <div class="price-note">${p.priceRange}${p.altNote ? " · " + p.altNote : ""}</div>
+                ${imgHtml}
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="category">${p.category}</span>
                   </div>
+                  <div class="title">${p.title}</div>
+                  <div class="sub">${p.subtitle}</div>
+                  <div class="price-note">${p.priceRange}${p.altNote ? " · " + p.altNote : ""}</div>
+                  <a class="btn ${p.soldOut ? "soldout" : ""}" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">
+                    ${btnText}
+                  </a>
                 </div>
-                <a class="btn ${p.soldOut ? "soldout" : ""}" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">
-                  ${btnText}
-                </a>
               </article>
             `;
           })

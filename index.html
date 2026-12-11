@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>추천템 번호 검색 카탈로그</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --card: #181c26;
+        --card-highlight: #222838;
+        --text: #f3f5f8;
+        --muted: #9aa3b2;
+        --accent: #ffe14d;
+        --cta: #ff4d5a;
+        --border: rgba(255, 255, 255, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 16px;
+      }
+      .wrap {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .ftc-banner {
+        background: rgba(255, 225, 77, 0.1);
+        border: 1px solid rgba(255, 225, 77, 0.35);
+        color: #ffe885;
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      header {
+        margin-bottom: 14px;
+      }
+      header h1 {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      header p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .search-box {
+        position: sticky;
+        top: 10px;
+        z-index: 10;
+        margin-bottom: 16px;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        background: #141720;
+        color: var(--text);
+        font-size: 15px;
+        outline: none;
+      }
+      .search-box input:focus {
+        border-color: var(--accent);
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        transition: border-color 0.2s;
+      }
+      .card.highlighted {
+        background: var(--card-highlight);
+        border: 2px solid var(--accent);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .code-pill {
+        display: inline-block;
+        background: rgba(255, 225, 77, 0.15);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 13px;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .category {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .price-note {
+        font-size: 12px;
+        color: #c4cbd8;
+        margin-bottom: 12px;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none;
+        background: var(--cta);
+        color: #fff;
+        font-weight: 800;
+        font-size: 15px;
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+      .btn.soldout {
+        background: #3a3f4b;
+        color: #b8c0ce;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 36px 12px;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- 공정위 대가성 문구 최상단 고정 -->
+      <div id="ftc-notice" class="ftc-banner">
+        이 페이지의 링크를 통해 구매가 이루어질 경우, 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
+
+      <header>
+        <h1 id="site-title">추천템 번호 검색 카탈로그</h1>
+        <p>영상 속 번호(예: 001) 또는 제품명을 입력하면 바로 확인할 수 있어요.</p>
+      </header>
+
+      <div class="search-box">
+        <input id="q" type="search" placeholder="번호(예: 001) 또는 상품명 검색..." autocomplete="off" />
+      </div>
+
+      <main id="list" class="list"></main>
+
+      <footer>
+        쿠팡파트너스 활동 채널 등록 완료 후 사용 · 자동 리다이렉트 미사용
+      </footer>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const targetId = (params.get("id") || window.location.hash.replace("#", "") || "").trim();
+      const input = document.getElementById("q");
+      const listEl = document.getElementById("list");
+      let allProducts = [];
+
+      if (targetId) {
+        input.value = targetId;
+      }
+
+      function render(items) {
+        if (!items.length) {
+          listEl.innerHTML = '<div class="empty">일치하는 번호 또는 상품이 없습니다.</div>';
+          return;
+        }
+        listEl.innerHTML = items
+          .map((p) => {
+            const isMatch = targetId && p.code === targetId;
+            const btnText = p.soldOut
+              ? "품절 · 동급 대체 상품 보기"
+              : "쿠팡에서 최저가·재고 확인하기 →";
+            return `
+              <article class="card ${isMatch ? "highlighted" : ""}" id="item-${p.code}">
+                <div class="card-top">
+                  <span class="code-pill">#${p.code} · ${p.badge || "추천"}</span>
+                  <span class="category">${p.category}</span>
+                </div>
+                <div class="title">${p.title}</div>
+                <div class="sub">${p.subtitle}</div>
+                <div class="price-note">${p.priceRange}${p.altNote ? " · " + p.altNote : ""}</div>
+                <a class="btn ${p.soldOut ? "soldout" : ""}" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">
+                  ${btnText}
+                </a>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function filterAndRender() {
+        const kw = input.value.trim().toLowerCase().replace(/^#/, "");
+        if (!kw) {
+          render(allProducts);
+          return;
+        }
+        const filtered = allProducts.filter(
+          (p) =>
+            p.code.toLowerCase().includes(kw) ||
+            p.title.toLowerCase().includes(kw) ||
+            p.subtitle.toLowerCase().includes(kw) ||
+            p.category.toLowerCase().includes(kw)
+        );
+        render(filtered);
+      }
+
+      fetch("products.json")
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.siteTitle) document.getElementById("site-title").textContent = data.siteTitle;
+          if (data.notice) document.getElementById("ftc-notice").textContent = data.notice;
+          allProducts = data.products || [];
+          filterAndRender();
+        })
+        .catch(() => {
+          listEl.innerHTML = '<div class="empty">카탈로그 데이터를 불러오지 못했습니다.</div>';
+        });
+
+      input.addEventListener("input", filterAndRender);
+    </script>
+  </body>
+</html>

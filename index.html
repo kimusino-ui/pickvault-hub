@@ -3,17 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>추천템 번호 검색 카탈로그</title>
+    <title>기기픽 | 추천템 번호 검색 카탈로그</title>
+    <meta name="description" content="기기픽 쇼츠·릴스 영상 속 추천템을 번호로 1초 만에 찾아보세요." />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
     <style>
       :root {
-        --bg: #0f1117;
-        --card: #181c26;
-        --card-highlight: #222838;
-        --text: #f3f5f8;
-        --muted: #9aa3b2;
+        --bg: #0b0d13;
+        --bg-soft: #121621;
+        --card: #161b28;
+        --card-hi: #1d2436;
+        --text: #f5f7fb;
+        --muted: #98a2b3;
         --accent: #ffe14d;
-        --cta: #ff4d5a;
-        --border: rgba(255, 255, 255, 0.1);
+        --accent-soft: rgba(255, 225, 77, 0.14);
+        --cta: #ff4757;
+        --cta-hover: #ff2e42;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 225, 77, 0.55);
       }
       * {
         box-sizing: border-box;
@@ -21,78 +31,200 @@
         padding: 0;
       }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
-        background: var(--bg);
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(255, 71, 87, 0.12), transparent 36%),
+          radial-gradient(circle at 85% 5%, rgba(255, 225, 77, 0.1), transparent 34%),
+          var(--bg);
         color: var(--text);
+        min-height: 100vh;
         line-height: 1.5;
-        padding: 16px;
+        padding: 16px 14px 40px;
       }
       .wrap {
         max-width: 520px;
         margin: 0 auto;
       }
+      /* 공정위 배너 */
       .ftc-banner {
-        background: rgba(255, 225, 77, 0.1);
-        border: 1px solid rgba(255, 225, 77, 0.35);
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        background: rgba(255, 225, 77, 0.08);
+        border: 1px solid rgba(255, 225, 77, 0.28);
         color: #ffe885;
-        font-size: 12px;
+        font-size: 11.5px;
         line-height: 1.45;
-        padding: 10px 12px;
-        border-radius: 10px;
-        margin-bottom: 16px;
-      }
-      header {
-        margin-bottom: 14px;
-      }
-      header h1 {
-        font-size: 20px;
-        font-weight: 800;
-        margin-bottom: 4px;
-      }
-      header p {
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .search-box {
-        position: sticky;
-        top: 10px;
-        z-index: 10;
-        margin-bottom: 16px;
-      }
-      .search-box input {
-        width: 100%;
-        padding: 13px 16px;
+        padding: 9px 12px;
         border-radius: 12px;
-        border: 1.5px solid rgba(255, 255, 255, 0.2);
-        background: #141720;
+        margin-bottom: 18px;
+      }
+      .ftc-dot {
+        flex-shrink: 0;
+        background: rgba(255, 225, 77, 0.2);
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        margin-top: 1px;
+      }
+      /* 브랜드 헤더 */
+      .brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .brand-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ff4757 0%, #ff8a3d 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 18px;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(255, 71, 87, 0.35);
+        flex-shrink: 0;
+      }
+      .brand-title {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .brand-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .count-pill {
+        flex-shrink: 0;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        color: #dbe2ef;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 11px;
+        border-radius: 999px;
+      }
+      /* 검색창 + 카테고리 칩 */
+      .sticky-bar {
+        position: sticky;
+        top: 8px;
+        z-index: 20;
+        background: rgba(11, 13, 19, 0.85);
+        backdrop-filter: blur(12px);
+        padding: 8px 0 10px;
+        margin-bottom: 12px;
+      }
+      .search-wrap {
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        font-size: 15px;
+        pointer-events: none;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 13px 40px 13px 40px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(255, 255, 255, 0.16);
+        background: #141926;
         color: var(--text);
         font-size: 15px;
+        font-weight: 600;
         outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
       }
-      .search-box input:focus {
+      .search-wrap input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(255, 225, 77, 0.12);
+      }
+      .clear-btn {
+        display: none;
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .clear-btn.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+      .chip {
+        flex-shrink: 0;
+        background: var(--card);
+        color: #cbd5e1;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .chip.active {
+        background: var(--accent);
+        color: #11131a;
         border-color: var(--accent);
       }
+      /* 상품 리스트 & 카드 */
       .list {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 16px;
       }
       .card {
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
-        transition: border-color 0.2s;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       }
       .card.highlighted {
-        background: var(--card-highlight);
+        background: var(--card-hi);
         border: 2px solid var(--accent);
+        box-shadow: 0 12px 32px rgba(255, 225, 77, 0.16);
       }
       .thumb-wrap {
         position: relative;
         width: 100%;
         aspect-ratio: 4 / 3;
-        background: #0b0d12;
+        background: #0a0c10;
         overflow: hidden;
       }
       .thumb-wrap img {
@@ -105,94 +237,158 @@
         position: absolute;
         top: 12px;
         left: 12px;
-        background: rgba(15, 17, 23, 0.85);
-        border: 1px solid rgba(255, 225, 77, 0.55);
+        background: rgba(11, 13, 19, 0.86);
+        border: 1.5px solid var(--border-strong);
         color: var(--accent);
-        font-weight: 800;
-        font-size: 13px;
-        padding: 4px 11px;
+        font-weight: 900;
+        font-size: 12.5px;
+        padding: 4px 12px;
         border-radius: 999px;
+        letter-spacing: 0.01em;
+      }
+      .thumb-cat {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(11, 13, 19, 0.72);
+        color: #e2e8f0;
+        font-weight: 700;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        backdrop-filter: blur(4px);
       }
       .card-body {
-        padding: 14px 16px 16px;
-      }
-      .card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        margin-bottom: 6px;
-      }
-      .category {
-        font-size: 12px;
-        color: var(--muted);
+        padding: 16px 16px 18px;
       }
       .title {
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 800;
-        line-height: 1.35;
-        margin-bottom: 5px;
+        line-height: 1.32;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
       }
       .sub {
-        font-size: 13px;
-        color: var(--muted);
+        font-size: 13.5px;
+        color: #aeb7c6;
         line-height: 1.45;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .tag {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #e5ebf5;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 8px;
       }
       .price-note {
         font-size: 12px;
-        color: #c4cbd8;
+        color: #9aa6ba;
         margin-bottom: 12px;
       }
       .btn {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
         width: 100%;
-        text-align: center;
         text-decoration: none;
-        background: var(--cta);
+        background: linear-gradient(135deg, #ff4757 0%, #ff6b4a 100%);
         color: #fff;
         font-weight: 800;
-        font-size: 15px;
-        padding: 12px 14px;
-        border-radius: 11px;
+        font-size: 15.5px;
+        padding: 14px 16px;
+        border-radius: 13px;
+        box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
+        transition: transform 0.12s ease;
+      }
+      .btn:active {
+        transform: scale(0.98);
       }
       .btn.soldout {
-        background: #3a3f4b;
+        background: #363c48;
         color: #b8c0ce;
+        box-shadow: none;
       }
       .empty {
         text-align: center;
         color: var(--muted);
-        padding: 36px 12px;
+        padding: 44px 16px;
+        background: var(--card);
+        border: 1px dashed rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
         font-size: 14px;
       }
+      /* 채널 푸터 */
+      .channel-links {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .ch-btn {
+        text-decoration: none;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: #dbe3f0;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 999px;
+      }
       footer {
-        margin-top: 24px;
+        margin-top: 14px;
         text-align: center;
         font-size: 11px;
-        color: var(--muted);
+        color: #778194;
       }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div id="ftc-notice" class="ftc-banner">
-        이 페이지의 링크를 통해 구매가 이루어질 경우, 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.
+        <span class="ftc-dot">광고</span>
+        <span id="ftc-text">
+          이 페이지의 링크를 통해 구매가 이루어질 경우, 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.
+        </span>
       </div>
 
-      <header>
-        <h1 id="site-title">추천템 번호 검색 카탈로그</h1>
-        <p>영상 속 번호(예: 001) 또는 제품명을 입력하면 바로 확인할 수 있어요.</p>
+      <header class="brand-header">
+        <div class="brand-left">
+          <div class="brand-avatar">기</div>
+          <div>
+            <h1 id="site-title" class="brand-title">기기픽 추천템 카탈로그</h1>
+            <p id="site-sub" class="brand-sub">영상 속 신박한 가젯·꿀템, 번호로 1초 만에 찾아보세요</p>
+          </div>
+        </div>
+        <div id="count-pill" class="count-pill">총 0개</div>
       </header>
 
-      <div class="search-box">
-        <input id="q" type="search" placeholder="번호(예: 001) 또는 상품명 검색..." autocomplete="off" />
+      <div class="sticky-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="q" type="search" placeholder="번호(예: 001) 또는 상품명 검색..." autocomplete="off" />
+          <button id="clear-btn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+        </div>
+        <div id="chips" class="chips"></div>
       </div>
 
       <main id="list" class="list"></main>
 
+      <nav id="channel-links" class="channel-links"></nav>
       <footer>
-        쿠팡파트너스 활동 채널 등록 완료 후 사용 · 자동 리다이렉트 미사용
+        기기픽(GIGIPICK) 큐레이션 허브 · 가격/재고는 쿠팡 실시간 기준 · 자동 리다이렉트 미사용
       </footer>
     </div>
 
@@ -200,37 +396,64 @@
       const params = new URLSearchParams(window.location.search);
       const targetId = (params.get("id") || window.location.hash.replace("#", "") || "").trim();
       const input = document.getElementById("q");
+      const clearBtn = document.getElementById("clear-btn");
       const listEl = document.getElementById("list");
+      const chipsEl = document.getElementById("chips");
+      const countPill = document.getElementById("count-pill");
+      const channelEl = document.getElementById("channel-links");
+
       let allProducts = [];
+      let activeCategory = "전체";
 
       if (targetId) {
         input.value = targetId;
+        clearBtn.classList.add("show");
+      }
+
+      function renderChips(products) {
+        const cats = ["전체", ...new Set(products.map((p) => p.category).filter(Boolean))];
+        chipsEl.innerHTML = cats
+          .map((c) => `<button type="button" class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`)
+          .join("");
+        chipsEl.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            renderChips(allProducts);
+            filterAndRender();
+          });
+        });
       }
 
       function render(items) {
+        countPill.textContent = `총 ${items.length}개`;
         if (!items.length) {
-          listEl.innerHTML = '<div class="empty">일치하는 번호 또는 상품이 없습니다.</div>';
+          listEl.innerHTML = '<div class="empty">일치하는 번호 또는 상품이 없습니다.<br/>검색어를 지워 전체 목록을 확인해 보세요.</div>';
           return;
         }
         listEl.innerHTML = items
           .map((p) => {
             const isMatch = targetId && p.code === targetId;
             const btnText = p.soldOut
-              ? "품절 · 동급 대체 상품 보기"
+              ? "품절 · 동급 대체 상품 보기 →"
               : "쿠팡에서 최저가·재고 확인하기 →";
             const imgHtml = p.image
-              ? `<div class="thumb-wrap"><img src="${p.image}" alt="${p.title}" /><span class="thumb-badge">#${p.code} · ${p.badge || "추천"}</span></div>`
+              ? `<div class="thumb-wrap">
+                   <img src="${p.image}" alt="${p.title}" />
+                   <span class="thumb-badge">${p.badge || "#" + p.code}</span>
+                   <span class="thumb-cat">${p.category}</span>
+                 </div>`
+              : "";
+            const tagsHtml = Array.isArray(p.tags) && p.tags.length
+              ? `<div class="tag-row">${p.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>`
               : "";
             return `
               <article class="card ${isMatch ? "highlighted" : ""}" id="item-${p.code}">
                 ${imgHtml}
                 <div class="card-body">
-                  <div class="card-top">
-                    <span class="category">${p.category}</span>
-                  </div>
                   <div class="title">${p.title}</div>
                   <div class="sub">${p.subtitle}</div>
-                  <div class="price-note">${p.priceRange}${p.altNote ? " · " + p.altNote : ""}</div>
+                  ${tagsHtml}
+                  <div class="price-note">⏱ ${p.priceRange}${p.altNote ? " · " + p.altNote : ""}</div>
                   <a class="btn ${p.soldOut ? "soldout" : ""}" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">
                     ${btnText}
                   </a>
@@ -242,18 +465,16 @@
       }
 
       function filterAndRender() {
-        const kw = input.value.trim().toLowerCase().replace(/^#/, "");
-        if (!kw) {
-          render(allProducts);
-          return;
-        }
-        const filtered = allProducts.filter(
-          (p) =>
-            p.code.toLowerCase().includes(kw) ||
-            p.title.toLowerCase().includes(kw) ||
-            p.subtitle.toLowerCase().includes(kw) ||
-            p.category.toLowerCase().includes(kw)
-        );
+        const raw = input.value.trim();
+        clearBtn.classList.toggle("show", raw.length > 0);
+        const kw = raw.toLowerCase().replace(/^#/, "");
+        const filtered = allProducts.filter((p) => {
+          const catOk = activeCategory === "전체" || p.category === activeCategory;
+          if (!catOk) return false;
+          if (!kw) return true;
+          const hay = [p.code, p.title, p.subtitle, p.category, ...(p.tags || [])].join(" ").toLowerCase();
+          return hay.includes(kw);
+        });
         render(filtered);
       }
 
@@ -261,8 +482,17 @@
         .then((r) => r.json())
         .then((data) => {
           if (data.siteTitle) document.getElementById("site-title").textContent = data.siteTitle;
-          if (data.notice) document.getElementById("ftc-notice").textContent = data.notice;
+          if (data.siteSubtitle) document.getElementById("site-sub").textContent = data.siteSubtitle;
+          if (data.notice) document.getElementById("ftc-text").textContent = data.notice;
+          if (data.channels) {
+            const links = [];
+            if (data.channels.youtube) links.push(`<a class="ch-btn" href="${data.channels.youtube}" target="_blank" rel="noopener">▶ YouTube 기기픽</a>`);
+            if (data.channels.instagram) links.push(`<a class="ch-btn" href="${data.channels.instagram}" target="_blank" rel="noopener">📷 Instagram</a>`);
+            if (data.channels.threads) links.push(`<a class="ch-btn" href="${data.channels.threads}" target="_blank" rel="noopener">🧵 Threads</a>`);
+            channelEl.innerHTML = links.join("");
+          }
           allProducts = data.products || [];
+          renderChips(allProducts);
           filterAndRender();
         })
         .catch(() => {
@@ -270,6 +500,11 @@
         });
 
       input.addEventListener("input", filterAndRender);
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        filterAndRender();
+        input.focus();
+      });
     </script>
   </body>
 </html>

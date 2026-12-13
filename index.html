@@ -246,6 +246,18 @@
         border-radius: 999px;
         letter-spacing: 0.01em;
       }
+      .thumb-badge.is-hot {
+        background: linear-gradient(135deg, #ff512f, #f09819);
+        border-color: rgba(255, 255, 255, 0.35);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(255, 81, 47, 0.45);
+      }
+      .thumb-badge.is-new {
+        background: linear-gradient(135deg, #00c9a7, #009688);
+        border-color: rgba(255, 255, 255, 0.32);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 201, 167, 0.38);
+      }
       .thumb-cat {
         position: absolute;
         top: 12px;
@@ -353,6 +365,25 @@
         font-size: 11px;
         color: #778194;
       }
+      .rail-wrap { margin-bottom: 16px; }
+      .rail-title { font-size: 13px; font-weight: 800; color: #cbd5e1; margin: 0 0 8px 2px; display: flex; align-items: center; justify-content: space-between; }
+      .rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+      .rail::-webkit-scrollbar { display: none; }
+      .rail-item { flex: 0 0 116px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.12s ease, border-color 0.12s ease; }
+      .rail-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .rail-thumb { width: 116px; height: 87px; object-fit: cover; display: block; }
+      .rail-meta { padding: 7px 8px; }
+      .rail-code { font-size: 10.5px; font-weight: 900; color: var(--accent); }
+      .rail-name { font-size: 11.5px; font-weight: 700; color: #f1f5f9; line-height: 1.3; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .section-heading { font-size: 14px; font-weight: 900; color: #f8fafc; margin: 18px 0 10px 2px; display: flex; align-items: center; gap: 6px; }
+      .grid-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .mini-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+      .mini-card .thumb-wrap { aspect-ratio: 4 / 3; }
+      .mini-card .thumb-badge { font-size: 10.5px; padding: 3px 8px; top: 8px; left: 8px; }
+      .mini-card .thumb-cat { display: none; }
+      .mini-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; }
+      .mini-title { font-size: 13px; font-weight: 800; line-height: 1.35; color: #f8fafc; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .mini-btn { margin-top: auto; display: block; text-align: center; text-decoration: none; background: rgba(255, 107, 61, 0.16); border: 1px solid rgba(255, 107, 61, 0.45); color: #ffb199; font-size: 11.5px; font-weight: 800; padding: 8px 6px; border-radius: 10px; }
     </style>
   </head>
   <body>
@@ -384,6 +415,14 @@
         <div id="chips" class="chips"></div>
       </div>
 
+      <div id="rail-wrap" class="rail-wrap" style="display:none;">
+        <div class="rail-title">
+          <span>🔥 지금 많이 보는 추천템</span>
+          <span style="font-size:11px;color:#94a3b8;">옆으로 넘겨보기 →</span>
+        </div>
+        <div id="rail" class="rail"></div>
+      </div>
+
       <main id="list" class="list"></main>
 
       <nav id="channel-links" class="channel-links"></nav>
@@ -405,9 +444,24 @@
       let allProducts = [];
       let activeCategory = "전체";
 
-      if (targetId) {
-        input.value = targetId;
-        clearBtn.classList.add("show");
+      const railWrap = document.getElementById("rail-wrap");
+      const railEl = document.getElementById("rail");
+
+      function renderRail(products) {
+        if (!products.length) return;
+        const picks = [...products].sort((a, b) => Number(b.code || 0) - Number(a.code || 0));
+        railEl.innerHTML = picks
+          .map((p) => `
+            <a class="rail-item" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">
+              <img class="rail-thumb" src="${p.image}" alt="${p.title}" loading="lazy" />
+              <div class="rail-meta">
+                <div class="rail-code">#${p.code}</div>
+                <div class="rail-name">${p.title}</div>
+              </div>
+            </a>
+          `)
+          .join("");
+        railWrap.style.display = "block";
       }
 
       function renderChips(products) {
@@ -430,16 +484,50 @@
           listEl.innerHTML = '<div class="empty">일치하는 번호 또는 상품이 없습니다.<br/>검색어를 지워 전체 목록을 확인해 보세요.</div>';
           return;
         }
-        listEl.innerHTML = items
-          .map((p) => {
-            const isMatch = targetId && p.code === targetId;
+        const matchedItem = targetId && !input.value.trim() && activeCategory === "전체"
+          ? items.find((p) => p.code === targetId)
+          : null;
+        if (matchedItem) {
+          const rest = items.filter((p) => p.code !== targetId);
+          const mainCard = renderCardHtml(matchedItem, true);
+          const miniCards = rest.map((p) => {
+            const bt = p.badge || "#" + p.code;
+            const hot = /^hot\b/i.test(bt);
+            const nw = /^new\b/i.test(bt);
+            const cls = hot ? "is-hot" : (nw ? "is-new" : "");
+            const disp = hot ? `🔥 ${bt}` : bt;
+            return `
+              <article class="mini-card">
+                <div class="thumb-wrap">
+                  <img src="${p.image}" alt="${p.title}" loading="lazy" />
+                  <span class="thumb-badge ${cls}">${disp}</span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-title">${p.title}</div>
+                  <a class="mini-btn" href="${p.coupangUrl}" target="_blank" rel="noopener noreferrer sponsored">쿠팡 보러가기 →</a>
+                </div>
+              </article>
+            `;
+          }).join("");
+          listEl.innerHTML = mainCard + (rest.length ? `<div class="section-heading">👀 다른 사람들도 같이 본 꿀템 (${rest.length}개)</div><div class="grid-2col">${miniCards}</div>` : "");
+          return;
+        }
+        listEl.innerHTML = items.map((p) => renderCardHtml(p, targetId && p.code === targetId)).join("");
+      }
+
+      function renderCardHtml(p, isMatch) {
             const btnText = p.soldOut
               ? "품절 · 동급 대체 상품 보기 →"
               : "쿠팡에서 최저가·재고 확인하기 →";
+            const badgeText = p.badge || "#" + p.code;
+            const isHot = /^hot\b/i.test(badgeText);
+            const isNew = /^new\b/i.test(badgeText);
+            const badgeCls = isHot ? "is-hot" : (isNew ? "is-new" : "");
+            const badgeDisp = isHot ? `🔥 ${badgeText}` : badgeText;
             const imgHtml = p.image
               ? `<div class="thumb-wrap">
                    <img src="${p.image}" alt="${p.title}" />
-                   <span class="thumb-badge">${p.badge || "#" + p.code}</span>
+                   <span class="thumb-badge ${badgeCls}">${badgeDisp}</span>
                    <span class="thumb-cat">${p.category}</span>
                  </div>`
               : "";
@@ -460,8 +548,6 @@
                 </div>
               </article>
             `;
-          })
-          .join("");
       }
 
       function filterAndRender() {
@@ -475,7 +561,14 @@
           const hay = [p.code, p.title, p.subtitle, p.category, ...(p.tags || [])].join(" ").toLowerCase();
           return hay.includes(kw);
         });
-        render(filtered);
+        const sorted = [...filtered].sort((a, b) => {
+          if (targetId) {
+            if (a.code === targetId) return -1;
+            if (b.code === targetId) return 1;
+          }
+          return Number(b.code || 0) - Number(a.code || 0);
+        });
+        render(sorted);
       }
 
       fetch("products.json?_v=" + Date.now(), { cache: "no-store" })
@@ -492,6 +585,7 @@
             channelEl.innerHTML = links.join("");
           }
           allProducts = data.products || [];
+          renderRail(allProducts);
           renderChips(allProducts);
           filterAndRender();
         })

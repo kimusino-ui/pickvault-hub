@@ -91,6 +91,34 @@
       "coupangUrl": "https://link.coupang.com/a/jrJXHJ4j9g",
       "altNote": "두꺼운 종이/알루미늄 박막 봉투는 밀봉이 어려울 수 있으니 얇은 과자·비닐봉투용으로 사용하세요.",
       "updatedAt": "2026-12-13"
+    },
+    {
+      "code": "010",
+      "image": "images/010.jpg",
+      "title": "무타공 자석 부착 무선 LED 모션 센서등 (C타입 충전)",
+      "subtitle": "지나가기만 하면 자동 점등! 현관·옷장·싱크대 1초 자석 부착 & 3색 변환",
+      "category": "리빙/데스크",
+      "tags": ["모션 감지", "자석 1초 설치", "C타입 충전"],
+      "priceRange": "제작일(2026.12) 기준 쿠팡 실시간가 확인",
+      "badge": "NEW #010",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jsyktb3Cay",
+      "altNote": "설치 전 부착면 먼지·물기를 닦아낸 뒤 자석 플레이트를 고정해 주세요.",
+      "updatedAt": "2026-12-14"
+    },
+    {
+      "code": "011",
+      "image": "images/011.jpg",
+      "title": "무선 충전식 핸드 전동 우유 거품기 (홈카페 라떼 메이커)",
+      "subtitle": "15초 만에 쫀쫀한 카페 생크림 거품! 아이스 라떼·말차·카푸치노 필수템",
+      "category": "리빙/데스크",
+      "tags": ["15초 거품", "USB 충전식", "로켓배송"],
+      "priceRange": "제작일(2026.12) 기준 쿠팡 실시간가 확인",
+      "badge": "NEW #011",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jsykvTR8Ka",
+      "altNote": "거품망 분리 세척 가능, 본체 모터 부분은 물에 담그지 마세요.",
+      "updatedAt": "2026-12-14"
     }
   ]
 }

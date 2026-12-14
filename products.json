@@ -133,6 +133,48 @@
       "coupangUrl": "https://link.coupang.com/a/jszK1zNw7M",
       "altNote": "전용 감열 라벨지 규격(D11/D110 호환)을 확인 후 구매하세요.",
       "updatedAt": "2026-12-14"
+    },
+    {
+      "code": "013",
+      "image": "images/013.jpg",
+      "title": "① 기꼬만 양조간장 (1L) — 회 간장·초장·와사비 3종 #1",
+      "subtitle": "깔끔한 풍미의 대용량 양조간장! 기기픽 꿀팁: 움트리 705 생와사비(#013-2)와 섞어 드셔보세요",
+      "category": "리빙/푸드",
+      "tags": ["로켓배송", "1L 대용량", "5천 원대"],
+      "priceRange": "5,460원 (2026-12-14 기준 · 변동 가능)",
+      "badge": "HOT #013",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=8426585377&itemId=19909539543&vendorItemId=3000044841",
+      "altNote": "함께 쓰는 ② 움트리 705 생와사비(#013-2) · ③ 움트리 실장님 회초장(#013-3)도 아래에서 바로 확인하세요.",
+      "updatedAt": "2026-12-14"
+    },
+    {
+      "code": "013-2",
+      "image": "images/013-2.jpg",
+      "title": "② 움트리 705 생와사비 (700g) — 회 간장·초장·와사비 3종 #2",
+      "subtitle": "기꼬만 간장에 풀어 먹으면 회랑 잘 어울리는 700g 생와사비 (아이스박스 무료포장)",
+      "category": "리빙/푸드",
+      "tags": ["700g", "아이스박스 무료포장", "9천 원대"],
+      "priceRange": "9,150원 (2026-12-14 기준 · 변동 가능)",
+      "badge": "NEW #013-2",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=8167360433&itemId=16770295028&vendorItemId=88618696064",
+      "altNote": "개봉 후 제품 라벨의 보관법을 확인 후 냉장·냉동 보관하세요.",
+      "updatedAt": "2026-12-14"
+    },
+    {
+      "code": "013-3",
+      "image": "images/013-3.jpg",
+      "title": "③ 움트리 실장님 회초장 (1kg) — 회 간장·초장·와사비 3종 #3",
+      "subtitle": "집에서도 횟집 초장 맛! 새콤달콤 비율 좋은 1kg 실장님 회초장",
+      "category": "리빙/푸드",
+      "tags": ["로켓배송", "1kg 대용량", "4천 원대"],
+      "priceRange": "4,310원 (2026-12-14 기준 · 변동 가능)",
+      "badge": "NEW #013-3",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=7456069024&itemId=92669&vendorItemId=3000041727",
+      "altNote": "개봉 후 제품 라벨의 보관법을 확인 후 보관하세요.",
+      "updatedAt": "2026-12-14"
     }
   ]
 }

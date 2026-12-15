@@ -241,6 +241,24 @@
       "coupangUrl": "https://link.coupang.com/a/juAoipFsvQ",
       "altNote": "해외배송 상품이므로 구매 시점의 쿠팡 상세페이지 도착 예정일을 확인하세요.",
       "updatedAt": "2026-12-15"
+    },
+    {
+      "code": "015",
+      "image": "images/015.jpg",
+      "title": "cubyfun 이지플레이2 PRO 휴대용 미니 MIDI 키보드",
+      "subtitle": "악기 못 다뤄도 버튼만 눌러 비트 완성! 22가지 음색·감성 데스크테리어 미니 신디사이저",
+      "category": "테크/데스크",
+      "tags": [
+        "미니 MIDI 키보드",
+        "22가지 음색",
+        "데스크테리어"
+      ],
+      "priceRange": "173,500원 (2026-12-15 기준 · 변동 가능)",
+      "badge": "NEW #015",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9784780496&itemId=29295070880&vendorItemId=96352973235",
+      "altNote": "해외배송/판매자별 가격 및 도착 예정일은 쿠팡 상세페이지에서 확인하세요.",
+      "updatedAt": "2026-12-15"
     }
   ]
 }

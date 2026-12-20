@@ -259,6 +259,24 @@
       "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9784780496&itemId=29295070880&vendorItemId=96352973235",
       "altNote": "해외배송/판매자별 가격 및 도착 예정일은 쿠팡 상세페이지에서 확인하세요.",
       "updatedAt": "2026-12-15"
+    },
+    {
+      "code": "022",
+      "image": "images/022.jpg",
+      "title": "에어로가든 자기부상 공중부양 육각 화분",
+      "subtitle": "허공에 떠서 빙글빙글 도는 신박한 인테리어 오브제! 데스크테리어·집들이 선물 추천",
+      "category": "리빙/데스크",
+      "tags": [
+        "로켓배송",
+        "공중부양 화분",
+        "집들이 선물"
+      ],
+      "priceRange": "88,970원 (2026-12-20 기준 · 변동 가능)",
+      "badge": "NEW #022",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9416488276&itemId=27982475562&vendorItemId=94854801798",
+      "altNote": "식물 별도 구성 여부를 쿠팡 상세페이지에서 확인 후 구매하세요. 전원 연결이 필요한 자기부상 제품입니다.",
+      "updatedAt": "2026-12-20"
     }
   ]
 }

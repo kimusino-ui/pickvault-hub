@@ -5,7 +5,7 @@
   "channels": {
     "youtube": "https://www.youtube.com/channel/UCbC7-EUWXg41DY86XMYRQEA",
     "instagram": "https://www.instagram.com/gigi.pick_kr/",
-    "threads": "https://www.threads.com/@eodyeody"
+    "threads": "https://www.threads.com/@gigi.pick_kr"
   },
   "products": [
     {
@@ -295,6 +295,42 @@
       "coupangUrl": "https://link.coupang.com/a/jD2HxIvkHd",
       "altNote": "영상 속 앞부분은 목걸이 형태 참고 예시이며, 본 상품은 반지 형태입니다. 체인·옵션 구성을 상세페이지에서 확인하세요.",
       "updatedAt": "2026-12-21"
+    },
+    {
+      "code": "027",
+      "image": "images/027.jpg",
+      "title": "클린더블유 욕실 물때제거제 1L",
+      "subtitle": "아무리 문질러도 남던 샤워부스·수전 물때, 슥 바르고 헹구면 반짝이는 욕실 클리너",
+      "category": "리빙/욕실",
+      "tags": [
+        "물때제거",
+        "욕실청소",
+        "수전광택"
+      ],
+      "priceRange": "로켓 11,900원 (2026-12-22 확인)",
+      "badge": "NEW #027",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jGdb2KtVxk",
+      "altNote": "표면 코팅·특수 유리는 눈에 띄지 않는 곳에 사전 테스트 후 권장 방치 시간 내에 씻어내세요.",
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "code": "029",
+      "image": "images/029.jpg",
+      "title": "키즈위드 이야기시네마플러스 2세대 동화책 빔 프로젝터",
+      "subtitle": "불 끈 아이방 천장이 동화 극장으로, 잠자리 독서와 수면교육을 한 번에 해결하는 빔 프로젝터",
+      "category": "육아/리빙",
+      "tags": [
+        "동화책 빔",
+        "잠자리 동화",
+        "수면교육"
+      ],
+      "priceRange": "로켓 154,760원 (2026-12-22 확인)",
+      "badge": "NEW #029",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jGdb1oPpPE",
+      "altNote": "영상 속 동화 투사 장면은 연출된 AI 생성 예시이며, 본 상품 구성품·이야기팩은 상세페이지에서 확인하세요.",
+      "updatedAt": "2026-12-22"
     }
   ]
 }

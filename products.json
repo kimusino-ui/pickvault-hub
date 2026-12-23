@@ -9,6 +9,24 @@
   },
   "products": [
     {
+      "code": "035",
+      "image": "images/035.jpg",
+      "title": "스마트 냉온 차량 컵홀더 (DC 12V · -3°C~59°C)",
+      "subtitle": "출근길 차 안 커피가 금방 식는다면? 원터치 59°C 온열·-3°C 냉각! 상단 원형 터치 스크린으로 온도 바로 확인",
+      "category": "차량용품",
+      "tags": [
+        "차량용 컵워머",
+        "냉온 컵홀더",
+        "DC 12V"
+      ],
+      "priceRange": "42,800원 (2026-12-23 기준 · 변동 가능)",
+      "badge": "NEW #035",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jJaqhkrqZU",
+      "altNote": "2026-12-23 기준 쿠팡 42,800원(567개 상품평, 변동 가능). DC 12V 차량용 시거잭 전원 전용(<36W)이며, 가정·사무실 사용 시 별도 변환기가 필요합니다. 영상 속 일부 연출 컷은 AI 생성 이미지/영상을 포함합니다.",
+      "updatedAt": "2026-12-24"
+    },
+    {
       "code": "034",
       "image": "images/034.jpg",
       "title": "벽난로 불멍 무드등 가습기 (초음파 · 로켓배송)",

@@ -9,6 +9,60 @@
   },
   "products": [
     {
+      "code": "034",
+      "image": "images/034.jpg",
+      "title": "벽난로 불멍 무드등 가습기 (초음파 · 로켓배송)",
+      "subtitle": "불 끄고 켜면 책상·침실이 미니 벽난로로! 초음파 미스트로 뜨겁지 않아 안심 · 겨울밤 불멍 & 연말 집들이 선물 추천",
+      "category": "리빙/가전",
+      "tags": [
+        "로켓배송",
+        "불멍 가습기",
+        "벽난로 무드등"
+      ],
+      "priceRange": "로켓 27,800원 (2026-12-23 기준 · 변동 가능)",
+      "badge": "NEW #034",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9097094503&itemId=26740652158&vendorItemId=93711903312",
+      "altNote": "2026-12-23 기준 로켓배송 27,800원 확인(실시간 가격·재고는 쿠팡 상세페이지 확인). 영상 속 장작 타는 소리는 분위기 연출용 효과음입니다.",
+      "updatedAt": "2026-12-23"
+    },
+    {
+      "code": "033",
+      "image": "images/033.jpg",
+      "title": "2027년 3D 지구본 데스크 메모 달력 (아크릴 커버)",
+      "subtitle": "하루 한 장 뜯다 보면 3D 지구본 완성! 365일 일일 달력·메모패드·방진 아크릴 케이스·신년 선물 추천",
+      "category": "테크/데스크",
+      "tags": [
+        "3D 달력",
+        "지구본",
+        "2027 신년선물"
+      ],
+      "priceRange": "상세페이지 확인 (해외배송 · 변동 가능)",
+      "badge": "NEW #033",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9806112156&itemId=29365873461&vendorItemId=96399709538",
+      "altNote": "해외배송 상품으로 현재가·배송 예정일은 쿠팡 상세페이지에서 확인해 주세요.",
+      "updatedAt": "2026-12-23"
+    },
+    {
+      "code": "032",
+      "image": "images/032.jpg",
+      "title": "홈프 AI 표정 스마트 화분 IVY 반려식물",
+      "subtitle": "만지면 표정이 바뀌는 반려 로봇 스마트 화분! 물 상태 화면 표시 · 데스크테리어·연말 선물 추천",
+      "category": "테크/데스크",
+      "tags": [
+        "스마트 화분",
+        "표정 로봇",
+        "데스크테리어"
+      ],
+      "priceRange": "상세페이지 확인 (해외배송 · 변동 가능)",
+      "badge": "NEW #032",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=8540343332&itemId=20442915606&vendorItemId=90904449073",
+      "altNote": "해외배송 상품으로 현재가·배송 예정일은 쿠팡 상세페이지에서 확인해 주세요.",
+      "updatedAt": "2026-12-23"
+    },
+    {
       "code": "001",
       "image": "images/001.jpg",
       "title": "타카라토미 포켓몬스터 포케나데 몬스터볼",

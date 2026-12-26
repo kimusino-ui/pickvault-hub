@@ -9,6 +9,26 @@
   },
   "products": [
     {
+      "code": "041",
+      "image": "images/041.jpg",
+      "title": "사테치 13in1 썬더볼트5 큐브 독 SSD 인클로저 (ST-DT5CES-EU)",
+      "subtitle": "맥북·맥미니 케이블 한 줄로 충전·모니터·SD카드·바닥 SSD 슬롯까지 한 번에 해결!",
+      "category": "데스크/IT",
+      "tags": [
+        "썬더볼트5 독",
+        "사테치",
+        "맥북 허브",
+        "맥미니 독",
+        "로켓배송"
+      ],
+      "priceRange": "509,000원 · 로켓배송 무료 (2026-12-26 확인)",
+      "badge": "NEW #041",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jM4SaScDdI",
+      "altNote": "바닥면 M.2 NVMe SSD 슬롯이 탑재되어 있으며 NVMe SSD는 별도 구매입니다. 2026-12-26 기준 로켓배송 상품이며 구매 전 쿠팡 상세페이지에서 실시간 가격·재고를 확인하세요.",
+      "updatedAt": "2026-12-26"
+    },
+    {
       "code": "039",
       "image": "images/039.jpg",
       "title": "높이조절 전동 모니터/노트북 받침대 (알루미늄 USB허브 RGB)",

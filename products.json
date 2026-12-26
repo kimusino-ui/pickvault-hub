@@ -553,6 +553,24 @@
       "coupangUrl": "https://link.coupang.com/a/jNfk90lVLg",
       "altNote": "일반 순차배송 상품(판매자 더샵)입니다. 주문 전 배송 예정일과 설치 공간(3칸형 720mm)을 확인하세요.",
       "updatedAt": "2026-12-27"
+    },
+    {
+      "code": "040",
+      "image": "images/040.jpg",
+      "title": "아트모아 불투명 트윈 아크릴 마카펜 세트 (48색)",
+      "subtitle": "선명한 발색의 48색 트윈 아크릴 마카펜! 다꾸·텀블러·그림 취미용 깔끔 케이스 세트",
+      "category": "문구/취미",
+      "tags": [
+        "아크릴 마카",
+        "48색 세트",
+        "로켓배송"
+      ],
+      "priceRange": "13,980원 (2026-12-26 기준 · 변동 가능)",
+      "badge": "NEW #040",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jM1WRhXoGa",
+      "altNote": "케이스 36×15cm, 펜 두께 1~3mm 기준입니다. 천 세탁 시 지워질 수 있으며 컬러링북은 미포함입니다.",
+      "updatedAt": "2026-12-27"
     }
   ]
 }

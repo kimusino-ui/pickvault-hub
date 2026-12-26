@@ -9,6 +9,26 @@
   },
   "products": [
     {
+      "code": "039",
+      "image": "images/039.jpg",
+      "title": "높이조절 전동 모니터/노트북 받침대 (알루미늄 USB허브 RGB)",
+      "subtitle": "버튼 하나로 오르락내리락! 알루미늄 합금·USB 확장·18W 고속충전 포트·RGB 무드등",
+      "category": "데스크/IT",
+      "tags": [
+        "전동 받침대",
+        "노트북 받침대",
+        "모니터 받침대",
+        "USB 허브",
+        "데스크테리어"
+      ],
+      "priceRange": "142,000원 · 해외배송 무료 (2026-12-26 확인)",
+      "badge": "NEW #039",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/a/jMSqwNUEnI",
+      "altNote": "로켓배송이 아닌 해외배송 상품입니다(배송 2주+ 소요 가능, 개인통관고유부호 필요, 2026-12-26 기준 상품평 0건). 가격·규격(400x236x125mm)은 구매 전 판매 페이지에서 꼭 확인하세요.",
+      "updatedAt": "2026-12-26"
+    },
+    {
       "code": "038",
       "image": "images/038.jpg",
       "title": "DIY 투명 아크릴 서랍 칸막이 (브라켓 + 아크릴판 2종 조합)",

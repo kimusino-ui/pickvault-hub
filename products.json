@@ -608,6 +608,26 @@
       "coupangUrl": "https://link.coupang.com/a/jOEprGwPIX",
       "altNote": "갤럭시 워치 전용(애플워치 충전 불가), 자석 없는 폰은 맥세이프 호환 케이스 필요, 30W 이상 PD 어댑터 별도 구매(1.5m C-to-C 케이블 동봉). 블랙메탈/화이트 2색, 76×76×109mm / 363g.",
       "updatedAt": "2026-12-28"
+    },
+    {
+      "code": "045",
+      "image": "images/045.jpg",
+      "title": "커세어 제논 엣지(XENEON EDGE) 14.5인치 터치스크린 보조 포터블 모니터",
+      "subtitle": "모니터 아래 자석 스탠드로 세워 터치로 쓰는 32:9 가상 스트림덱·대시보드 보조화면 (iCUE / Elgato Stream Deck 연동)",
+      "category": "데스크/IT",
+      "tags": [
+        "보조모니터",
+        "커세어",
+        "제논엣지",
+        "데스크테리어",
+        "로켓배송"
+      ],
+      "priceRange": "332,350원 · 로켓배송 (2026-12-28 기준 · 변동 가능)",
+      "badge": "NEW #045",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9164922492&itemId=28961874323&vendorItemId=94500939560",
+      "altNote": "14.5인치(32:9, 2560×720, 60Hz, 350nits, 5점 멀티터치). USB-C 1선 연결은 DP Alt 지원 포트 필수(미지원 시 HDMI+터치용 USB 연결). 자석 부착은 철제 PC 케이스 등 자성 표면 한정(강화유리·알루미늄 불가). 자석 스탠드 기본 포함.",
+      "updatedAt": "2026-12-28"
     }
   ]
 }

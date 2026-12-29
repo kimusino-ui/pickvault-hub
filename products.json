@@ -628,6 +628,26 @@
       "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9164922492&itemId=28961874323&vendorItemId=94500939560",
       "altNote": "14.5인치(32:9, 2560×720, 60Hz, 350nits, 5점 멀티터치). USB-C 1선 연결은 DP Alt 지원 포트 필수(미지원 시 HDMI+터치용 USB 연결). 자석 부착은 철제 PC 케이스 등 자성 표면 한정(강화유리·알루미늄 불가). 자석 스탠드 기본 포함.",
       "updatedAt": "2026-12-28"
+    },
+    {
+      "code": "046",
+      "image": "images/046.jpg",
+      "title": "디붐 타임즈게이트 2세대 픽셀아트 디스플레이보드 데스크테리어",
+      "subtitle": "5개 독립 픽셀 디스플레이로 책상 분위기를 1초 만에 바꾸는 데스크테리어 시계·정보보드 (핑크/실버 2컬러)",
+      "category": "데스크/IT",
+      "tags": [
+        "디붐",
+        "타임즈게이트",
+        "데스크테리어",
+        "픽셀아트",
+        "로켓배송"
+      ],
+      "priceRange": "156,000원 · 로켓배송 (2026-12-29 기준 · 변동 가능)",
+      "badge": "NEW #046",
+      "soldOut": false,
+      "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF6684500&subid=gigipick&pageKey=9609610924&itemId=28689384490&vendorItemId=95630768462",
+      "altNote": "5개 독립 128×128 디스플레이, 앱 연동 픽셀아트·시계·날씨·주식·코인·사진 변환 위젯. 동일 상품 페이지 내 핑크(28689384490)·실버(28689384487) 2컬러 선택 가능.",
+      "updatedAt": "2026-12-29"
     }
   ]
 }
